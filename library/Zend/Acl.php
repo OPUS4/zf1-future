@@ -849,14 +849,14 @@ class Zend_Acl
             // query on all privileges
             do {
                 // depth-first search on $role if it is not 'allRoles' pseudo-parent
-                if (null !== $role && null !== ($result = $this->_roleDFSAllPrivileges($role, $resource, $privilege))) {
+                if (null !== $role && null !== ($result = $this->_roleDFSAllPrivileges($role, $resource))) {
                     return $result;
                 }
 
                 // look for rule on 'allRoles' psuedo-parent
                 if (null !== ($rules = $this->_getRules($resource, null))) {
                     foreach ($rules['byPrivilegeId'] as $privilege => $rule) {
-                        if (self::TYPE_DENY === ($ruleTypeOnePrivilege = $this->_getRuleType($resource, null, $privilege))) {
+                        if (self::TYPE_DENY === $this->_getRuleType($resource, null, $privilege)) {
                             return false;
                         }
                     }
@@ -968,7 +968,7 @@ class Zend_Acl
 
         if (null !== ($rules = $this->_getRules($resource, $role))) {
             foreach ($rules['byPrivilegeId'] as $privilege => $rule) {
-                if (self::TYPE_DENY === ($ruleTypeOnePrivilege = $this->_getRuleType($resource, $role, $privilege))) {
+                if (self::TYPE_DENY === $this->_getRuleType($resource, $role, $privilege)) {
                     return false;
                 }
             }
@@ -978,7 +978,7 @@ class Zend_Acl
         }
 
         $dfs['visited'][$role->getRoleId()] = true;
-        foreach ($this->_getRoleRegistry()->getParents($role) as $roleParentId => $roleParent) {
+        foreach ($this->_getRoleRegistry()->getParents($role) as $roleParent) {
             $dfs['stack'][] = $roleParent;
         }
 
@@ -1070,7 +1070,7 @@ class Zend_Acl
         }
 
         $dfs['visited'][$role->getRoleId()] = true;
-        foreach ($this->_getRoleRegistry()->getParents($role) as $roleParentId => $roleParent) {
+        foreach ($this->_getRoleRegistry()->getParents($role) as $roleParent) {
             $dfs['stack'][] = $roleParent;
         }
 

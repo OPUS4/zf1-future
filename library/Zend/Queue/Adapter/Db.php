@@ -175,7 +175,6 @@ class Zend_Queue_Adapter_Db extends Zend_Queue_Adapter_AdapterAbstract
      */
     public function isExists($name)
     {
-        $id = 0;
 
         try {
             $id = $this->getQueueId($name);
@@ -409,7 +408,7 @@ class Zend_Queue_Adapter_Db extends Zend_Queue_Adapter_AdapterAbstract
 
                 foreach ($db->fetchAll($query) as $data) {
                     // setup our changes to the message
-                    $data['handle'] = md5(uniqid(rand(), true));
+                    $data['handle'] = md5(uniqid((string) rand(), true));
 
                     $update = [
                         'handle'  => $data['handle'],

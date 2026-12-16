@@ -169,20 +169,11 @@ class Zend_Pdf_StringParser
 
 
     /**
-     * Skip comment
+     * Skip comment: moves the offset to the end of the current line
      */
     public function skipComment()
     {
-        while ($this->offset < strlen($this->data))
-        {
-            if (ord($this->data[$this->offset]) != 0x0A || // Line feed
-                ord($this->data[$this->offset]) != 0x0d    // Carriage return
-               ) {
-                $this->offset++;
-            } else {
-                return;
-            }
-        }
+        $this->offset += strcspn($this->data, "\r\n", $this->offset);
     }
 
 
@@ -533,7 +524,7 @@ class Zend_Pdf_StringParser
      *
      * @param integer $offset
      * @param Zend_Pdf_Element_Reference_Context $context
-     * @return Zend_Pdf_Element_Object
+     * @return Zend_Pdf_Element_Object|Zend_Pdf_Element_Null
      */
     public function getObject($offset, Zend_Pdf_Element_Reference_Context $context)
     {

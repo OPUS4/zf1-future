@@ -23,6 +23,7 @@
 
 /** Zend_Search_Lucene_LockManager */
 require_once 'Zend/Search/Lucene/LockManager.php';
+require_once 'Zend/Search/Lucene.php';
 
 
 /**
@@ -407,7 +408,7 @@ class Zend_Search_Lucene_Index_Writer
 
         $generation = Zend_Search_Lucene::getActualGeneration($this->_directory);
         $segmentsFile   = $this->_directory->getFileObject(Zend_Search_Lucene::getSegmentFileName($generation), false);
-        $newSegmentFile = $this->_directory->createFile(Zend_Search_Lucene::getSegmentFileName(++$generation), false);
+        $newSegmentFile = $this->_directory->createFile(Zend_Search_Lucene::getSegmentFileName(++$generation));
 
         try {
             $genFile = $this->_directory->getFileObject('segments.gen', false);
@@ -536,8 +537,11 @@ class Zend_Search_Lucene_Index_Writer
                     $newSegmentFile->writeLong($delGen);
                     if ($this->_targetFormatVersion == Zend_Search_Lucene::FORMAT_2_3) {
                         if ($docStoreOptions !== null) {
+                            // @phpstan-ignore variable.undefined (set together with $docStoreOptions)
                             $newSegmentFile->writeInt($docStoreOffset);
+                            // @phpstan-ignore variable.undefined (set together with $docStoreOptions)
                             $newSegmentFile->writeString($docStoreSegment);
+                            // @phpstan-ignore variable.undefined (set together with $docStoreOptions)
                             $newSegmentFile->writeByte($docStoreIsCompoundFile);
                         } else {
                             // Set DocStoreOffset to -1
@@ -553,6 +557,7 @@ class Zend_Search_Lucene_Index_Writer
                     $newSegmentFile->writeByte($hasSingleNormFile);
                     $newSegmentFile->writeInt($numField);
                     if ($numField != (int)0xFFFFFFFF) {
+                        // @phpstan-ignore variable.undefined (the format without norm generations sets $numField to 0xFFFFFFFF)
                         foreach ($normGens as $normGen) {
                             $newSegmentFile->writeLong($normGen);
                         }
@@ -562,6 +567,7 @@ class Zend_Search_Lucene_Index_Writer
                     $segments[$segName] = $segSize;
                 }
             }
+            // @phpstan-ignore method.notFound (the files of Zend_Search_Lucene_Storage_Directory_Filesystem have close())
             $segmentsFile->close();
 
             $segmentsCount = count($segments) + count($this->_newSegments);
@@ -590,6 +596,7 @@ class Zend_Search_Lucene_Index_Writer
 
             $newSegmentFile->seek($numOfSegmentsOffset);
             $newSegmentFile->writeInt($segmentsCount);  // Update segments count
+            // @phpstan-ignore method.notFound (the files of Zend_Search_Lucene_Storage_Directory_Filesystem have close())
             $newSegmentFile->close();
         } catch (Exception $e) {
             /** Restore previous index generation */
@@ -834,7 +841,7 @@ class Zend_Search_Lucene_Index_Writer
 
         Zend_Search_Lucene_LockManager::releaseWriteLock($this->_directory);
 
-        return '_' . base_convert($segmentNameCounter, 10, 36);
+        return '_' . base_convert((string) $segmentNameCounter, 10, 36);
     }
 
 }

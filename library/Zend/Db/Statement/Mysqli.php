@@ -38,6 +38,17 @@ require_once 'Zend/Db/Statement.php';
  */
 class Zend_Db_Statement_Mysqli extends Zend_Db_Statement
 {
+    /**
+     * @var Zend_Db_Adapter_Mysqli
+     */
+    protected $_adapter = null;
+
+    /**
+     * The driver level statement
+     *
+     * @var mysqli_stmt|false|null
+     */
+    protected $_stmt = null;
 
     /**
      * Column names.
@@ -125,7 +136,7 @@ class Zend_Db_Statement_Mysqli extends Zend_Db_Statement
      */
     public function closeCursor()
     {
-        if ($stmt = $this->_stmt) {
+        if ($this->_stmt) {
             $mysqli = $this->_adapter->getConnection();
             while ($mysqli->more_results()) {
                 $mysqli->next_result();
@@ -390,8 +401,7 @@ class Zend_Db_Statement_Mysqli extends Zend_Db_Statement
         // fetch the next result
         $retval = $this->_stmt->fetch();
         switch ($retval) {
-            case null: // end of data
-            case false: // error occurred
+            case null: // end of data; the loose comparison also matches false (an error occurred)
                 $this->_stmt->reset();
                 return false;
             default:

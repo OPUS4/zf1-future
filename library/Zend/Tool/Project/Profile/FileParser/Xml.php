@@ -83,7 +83,7 @@ class Zend_Tool_Project_Profile_FileParser_Xml implements Zend_Tool_Project_Prof
         $doc->formatOutput = true;
         $domnode = dom_import_simplexml($xmlElement);
         $domnode = $doc->importNode($domnode, true);
-        $domnode = $doc->appendChild($domnode);
+        $doc->appendChild($domnode);
 
         return $doc->saveXML();
     }
@@ -136,7 +136,7 @@ class Zend_Tool_Project_Profile_FileParser_Xml implements Zend_Tool_Project_Prof
      * This method will be used to traverse the depths of the structure
      * when *serializing* an xml structure into a string
      *
-     * @param array $resources
+     * @param Zend_Tool_Project_Profile|Zend_Tool_Project_Profile_Resource $resources
      * @param SimpleXMLElement $xmlNode
      */
     protected function _serializeRecurser($resources, SimpleXMLElement $xmlNode)
@@ -203,7 +203,7 @@ class Zend_Tool_Project_Profile_FileParser_Xml implements Zend_Tool_Project_Prof
             }
 
             if ($resource) {
-                $resource->append($subResource, false);
+                $resource->append($subResource);
             } else {
                 $this->_profile->append($subResource);
             }

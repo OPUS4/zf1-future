@@ -223,6 +223,14 @@ class Zend_File_Transfer_Adapter_AbstractTest extends TestCase
         $this->assertNull($this->adapter->getValidator('Alpha'));
     }
 
+    public function testValidatorNameWithSlashDoesNotMatchAnyValidator()
+    {
+        $this->adapter->addValidator('Count', false, 1);
+        $this->assertFalse($this->adapter->hasValidator('File/Count'));
+        $this->assertNull($this->adapter->getValidator('File/Count'));
+        $this->assertTrue($this->adapter->hasValidator('Count'));
+    }
+
     public function testAdapterShouldAllowPullingValidatorsByFile()
     {
         $this->adapter->addValidator('Alpha', false, false, 'foo');
@@ -418,6 +426,14 @@ class Zend_File_Transfer_Adapter_AbstractTest extends TestCase
         $this->assertNull($this->adapter->getFilter('Alpha'));
     }
 
+    public function testFilterNameWithSlashDoesNotMatchAnyFilter()
+    {
+        $this->adapter->addFilter('Alpha');
+        $this->assertFalse($this->adapter->hasFilter('Filter/Alpha'));
+        $this->assertNull($this->adapter->getFilter('Filter/Alpha'));
+        $this->assertTrue($this->adapter->hasFilter('Alpha'));
+    }
+
     public function testAdapterShouldAllowPullingFiltersByFile()
     {
         $this->adapter->addFilter('Alpha', false, 'foo');
@@ -530,6 +546,18 @@ class Zend_File_Transfer_Adapter_AbstractTest extends TestCase
             $this->assertTrue(in_array($file, ['bar', 'baz']));
             $this->assertEquals($directory, $destination);
         }
+    }
+
+    public function testGetOptionsWithoutFilesReturnsAnEmptyArray()
+    {
+        $adapter = new class extends Zend_File_Transfer_Adapter_AbstractTest_MockAdapter {
+            public function __construct()
+            {
+                $this->_files = [];
+            }
+        };
+
+        $this->assertSame([], $adapter->getOptions());
     }
 
     public function testSettingAndRetrievingOptions()

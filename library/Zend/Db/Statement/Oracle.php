@@ -268,9 +268,6 @@ class Zend_Db_Statement_Oracle extends Zend_Db_Statement
         }
 
         if ($params !== null) {
-            if (!is_array($params)) {
-                $params = [$params];
-            }
             $error = false;
             foreach (array_keys($params) as $name) {
                 if (!$this->bindParam($name, $params[$name], null, -1)) {
@@ -287,6 +284,7 @@ class Zend_Db_Statement_Oracle extends Zend_Db_Statement
             }
         }
 
+        // @phpstan-ignore method.notFound (the statement belongs to Zend_Db_Adapter_Oracle)
         $retval = @oci_execute($this->_stmt, $this->_adapter->_getExecuteMode());
         if ($retval === false) {
             /**
@@ -447,9 +445,7 @@ class Zend_Db_Statement_Oracle extends Zend_Db_Statement
                     require_once 'Zend/Db/Statement/Oracle/Exception.php';
                     throw new Zend_Db_Statement_Oracle_Exception($error);
                 }
-                if (!$rows) {
-                    return [];
-                }
+                return [];
             }
             if ($style == Zend_Db::FETCH_COLUMN) {
                 $result = $result[$col];
@@ -549,6 +545,7 @@ class Zend_Db_Statement_Oracle extends Zend_Db_Statement
         if ($this->getLobAsString()) {
             // the LOB class is OCILob since PHP 8 and OCI-Lob before
             $type = class_exists('OCILob', false) ? 'OCILob' : 'OCI-Lob';
+            // @phpstan-ignore instanceof.alwaysFalse (a LOB column is fetched as an object of the LOB class)
             if ($data instanceof $type) {
                 $data = $data->read($data->size());
             }

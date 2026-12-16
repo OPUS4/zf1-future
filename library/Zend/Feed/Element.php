@@ -21,6 +21,8 @@
  */
 
 
+require_once 'Zend/Feed.php';
+
 /**
  * Wraps a DOMElement allowing for SimpleXML-like access to attributes.
  *
@@ -234,7 +236,7 @@ class Zend_Feed_Element implements ArrayAccess
         $nodes = $this->_children($var);
         if (!$nodes) {
             if (strpos($var, ':') !== false) {
-                [$ns, $elt] = explode(':', $var, 2);
+                [$ns] = explode(':', $var, 2);
                 $node = $this->_element->ownerDocument->createElementNS(Zend_Feed::lookupNamespace($ns),
                     $var, htmlspecialchars($val, ENT_NOQUOTES, $this->getEncoding()));
                 $this->_element->appendChild($node);
@@ -418,7 +420,7 @@ class Zend_Feed_Element implements ArrayAccess
         $this->ensureAppended();
 
         if (strpos($offset, ':') !== false) {
-            [$ns, $attr] = explode(':', $offset, 2);
+            [$ns] = explode(':', $offset, 2);
             // DOMElement::setAttributeNS() requires $qualifiedName to have a prefix
             return $this->_element->setAttributeNS(Zend_Feed::lookupNamespace($ns), $offset, $value);
         } else {

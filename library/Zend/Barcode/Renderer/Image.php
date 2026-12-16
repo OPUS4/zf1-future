@@ -156,6 +156,7 @@ class Zend_Barcode_Renderer_Image extends Zend_Barcode_Renderer_RendererAbstract
      */
     public function setResource($image)
     {
+        // @phpstan-ignore identical.alwaysFalse (a GD image is a GdImage object since PHP 8.0)
         if ((gettype($image) === 'resource' && get_resource_type($image) === 'gd') || get_class($image) === 'GdImage') {
             $this->_resource = $image;
             return $this;
@@ -384,6 +385,7 @@ class Zend_Barcode_Renderer_Image extends Zend_Barcode_Renderer_RendererAbstract
         // The num_points parameter is optional and deprecated since PHP 8.1
         if ($filled) {
             if (PHP_VERSION_ID >= 80100) {
+                // @phpstan-ignore arguments.count (signature without the point count)
                 imagefilledpolygon($this->_resource, $newPoints, $allocatedColor); // phpcs:ignore PHPCompatibility.FunctionUse.RequiredToOptionalFunctionParameters.imagefilledpolygon_num_pointsMissing
             } else {
                 // phpcs:ignore PHPCompatibility.FunctionUse.RemovedFunctionParameters.imagefilledpolygon_num_pointsDeprecated -- called before PHP 8.1 only
@@ -391,6 +393,7 @@ class Zend_Barcode_Renderer_Image extends Zend_Barcode_Renderer_RendererAbstract
             }
         } else {
             if (PHP_VERSION_ID >= 80100) {
+                // @phpstan-ignore arguments.count (signature without the point count)
                 imagepolygon($this->_resource, $newPoints, $allocatedColor); // phpcs:ignore PHPCompatibility.FunctionUse.RequiredToOptionalFunctionParameters.imagepolygon_num_pointsMissing
             } else {
                 // phpcs:ignore PHPCompatibility.FunctionUse.RemovedFunctionParameters.imagepolygon_num_pointsDeprecated -- called before PHP 8.1 only

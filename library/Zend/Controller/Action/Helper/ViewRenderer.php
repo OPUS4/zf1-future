@@ -402,6 +402,11 @@ class Zend_Controller_Action_Helper_ViewRenderer extends Zend_Controller_Action_
     {
         foreach ($options as $key => $value)
         {
+            if (!is_string($key)) {
+                // on PHP 7.4 the integer 0 equals every option name below
+                continue;
+            }
+
             switch ($key) {
                 case 'neverRender':
                 case 'neverController':
@@ -628,7 +633,7 @@ class Zend_Controller_Action_Helper_ViewRenderer extends Zend_Controller_Action_
         $replacePattern = ['/[^a-z0-9]+$/i', '/^[^a-z0-9]+/i'];
         $vars['action'] = preg_replace($replacePattern, '', $vars['action']);
 
-        $inflector = $this->getInflector();
+        $this->getInflector();
         if ($this->getNoController() || $this->getNeverController()) {
             $this->_setInflectorTarget($this->getViewScriptPathNoControllerSpec());
         } else {

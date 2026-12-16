@@ -25,6 +25,7 @@
  * @see Zend_Cache_Core
  */
 require_once 'Zend/Cache/Core.php';
+require_once 'Zend/Cache.php';
 
 
 /**
@@ -271,7 +272,7 @@ class Zend_Cache_Frontend_Page extends Zend_Cache_Core
             $headers = $array['headers'];
             if (!headers_sent()) {
                 $replaced = [];
-                foreach ($headers as $key=>$headerCouple) {
+                foreach ($headers as $headerCouple) {
                     $name = $headerCouple[0];
                     $value = $headerCouple[1];
                     $lowerName = strtolower($name);
@@ -313,10 +314,9 @@ class Zend_Cache_Frontend_Page extends Zend_Cache_Core
         if ($this->_cancel) {
             return $data;
         }
-        $contentType = null;
         $storedHeaders = [];
         $headersList = headers_list();
-        foreach($this->_specificOptions['memorize_headers'] as $key=>$headerName) {
+        foreach($this->_specificOptions['memorize_headers'] as $headerName) {
             foreach ($headersList as $headerSent) {
                 $tmp = explode(':', $headerSent);
                 $headerSentName = trim(array_shift($tmp));
@@ -379,6 +379,7 @@ class Zend_Cache_Frontend_Page extends Zend_Cache_Core
             }
             break;
         case 'Cookie':
+            // @phpstan-ignore isset.variable (the application may unset or replace the superglobal)
             if (isset($_COOKIE)) {
                 $var = $_COOKIE;
             } else {

@@ -333,7 +333,7 @@ abstract class Zend_Barcode_Renderer_RendererAbstract
     /**
      * Set the barcode object
      *
-     * @param Zend_Barcode_Object $barcode
+     * @param Zend_Barcode_Object_ObjectAbstract $barcode
      * @return Zend_Barcode_Renderer_RendererAbstract
      * @throws Zend_Barcode_Renderer_Exception
      */
@@ -454,6 +454,7 @@ abstract class Zend_Barcode_Renderer_RendererAbstract
                 $renderable = $e->isRenderable();
             }
             if ($this->_automaticRenderError && $renderable) {
+                require_once 'Zend/Barcode.php';
                 $barcode = Zend_Barcode::makeBarcode(
                     'error',
                     ['text' => $e->getMessage()]

@@ -21,6 +21,7 @@
 
 /** Zend_Search_Lucene_Interface */
 require_once 'Zend/Search/Lucene/Interface.php';
+require_once 'Zend/Search/Lucene.php';
 
 
 /**
@@ -85,11 +86,11 @@ class Zend_Search_Lucene_Proxy implements Zend_Search_Lucene_Interface
      * Get segments file name
      *
      * @param integer $generation
-     * @return void
+     * @return string
      */
     public static function getSegmentFileName($generation)
     {
-        Zend_Search_Lucene::getSegmentFileName($generation);
+        return Zend_Search_Lucene::getSegmentFileName($generation);
     }
 
     /**

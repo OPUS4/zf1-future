@@ -151,7 +151,7 @@ class Zend_Currency
     public function toCurrency($value = null, array $options = [])
     {
         if ($value === null) {
-            if (is_array($options) && isset($options['value'])) {
+            if (isset($options['value'])) {
                 $value = $options['value'];
             } else {
                 $value = $this->_options['value'];
@@ -262,7 +262,7 @@ class Zend_Currency
 
         $patterns = explode('|', $pattern);
         $token    = $pattern;
-        $value    = trim(str_replace('¤', '', $value));
+        $value    = trim(str_replace('¤', '', (string) $value));
         krsort($patterns);
         foreach($patterns as $content) {
             if (strpos($content, '<') !== false) {
@@ -785,7 +785,7 @@ class Zend_Currency
     /**
      * Returns the set service class
      *
-     * @return Zend_Service
+     * @return Zend_Currency_CurrencyInterface
      */
     public function getService()
     {

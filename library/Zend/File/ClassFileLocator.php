@@ -57,6 +57,7 @@ class Zend_File_ClassFileLocator extends FilterIterator
         }
 
         parent::__construct($iterator);
+        // @phpstan-ignore method.notFound (forwarded to the inner RecursiveDirectoryIterator)
         $this->setInfoClass('Zend_File_PhpClassFile');
 
         if (PHP_VERSION_ID < 80000) {
@@ -73,6 +74,7 @@ class Zend_File_ClassFileLocator extends FilterIterator
      */
     public function accept(): bool
     {
+        /** @var Zend_File_PhpClassFile $file the info class of the inner iterator */
         $file = $this->getInnerIterator()->current();
         // If we somehow have something other than an SplFileInfo object, just
         // return false
@@ -119,7 +121,7 @@ class Zend_File_ClassFileLocator extends FilterIterator
                             }
                             continue;
                         }
-                        list($type, $content, $line) = $token;
+                        list($type, $content) = $token;
                         switch ($type) {
                             case T_STRING:
                             case T_NS_SEPARATOR:
@@ -144,11 +146,11 @@ class Zend_File_ClassFileLocator extends FilterIterator
                         if (is_string($token)) {
                             continue;
                         }
-                        list($type, $content, $line) = $token;
+                        list($type, $content) = $token;
                         if (T_STRING == $type) {
                     // If a classname was found, set it in the object, and
                     // return boolean true (found)
-                            if (!isset($namespace) || null === $namespace) {
+                            if (!isset($namespace)) {
                                 if (isset($saveNamespace) && $saveNamespace) {
                                     $namespace = $savedNamespace;
                                 } else {

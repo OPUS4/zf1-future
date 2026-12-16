@@ -245,7 +245,6 @@ abstract class Zend_Translate_Adapter {
         $options  = $options + $this->_options;
         if (is_string($options['content']) && is_dir($options['content'])) {
             $options['content'] = realpath($options['content']);
-            $prev = '';
             $iterator = new RecursiveIteratorIterator(
                 new RecursiveRegexIterator(
                     new RecursiveDirectoryIterator($options['content'], RecursiveDirectoryIterator::KEY_AS_PATHNAME),

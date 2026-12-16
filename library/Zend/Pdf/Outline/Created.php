@@ -168,10 +168,10 @@ class Zend_Pdf_Outline_Created extends Zend_Pdf_Outline
      * Set outline text color.
      * (null means default color which is black)
      *
-     * @param Zend_Pdf_Color_Rgb $color
+     * @param Zend_Pdf_Color_Rgb|null $color
      * @return Zend_Pdf_Outline
      */
-    public function setColor(Zend_Pdf_Color_Rgb $color)
+    public function setColor(?Zend_Pdf_Color_Rgb $color)
     {
         $this->_color = $color;
         return $this;
@@ -199,7 +199,7 @@ class Zend_Pdf_Outline_Created extends Zend_Pdf_Outline
     {
         if (is_string($target)) {
             require_once 'Zend/Pdf/Destination/Named.php';
-            $target = new Zend_Pdf_Destination_Named($target);
+            $target = Zend_Pdf_Destination_Named::create($target);
         }
 
         if ($target === null  ||  $target instanceof Zend_Pdf_Target) {

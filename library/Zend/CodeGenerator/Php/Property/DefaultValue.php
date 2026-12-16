@@ -189,7 +189,7 @@ class Zend_CodeGenerator_Php_Property_DefaultValue extends Zend_CodeGenerator_Ph
      */
     protected function _getValidatedType($type)
     {
-        if (($constName = array_search($type, self::$_constants)) !== false) {
+        if (array_search($type, self::$_constants) !== false) {
             return $type;
         }
 
@@ -213,7 +213,6 @@ class Zend_CodeGenerator_Php_Property_DefaultValue extends Zend_CodeGenerator_Ph
                 return self::TYPE_STRING;
             case 'double':
             case 'float':
-            case 'integer':
                 return self::TYPE_NUMBER;
             case 'array':
                 return self::TYPE_ARRAY;
@@ -230,9 +229,9 @@ class Zend_CodeGenerator_Php_Property_DefaultValue extends Zend_CodeGenerator_Ph
     /**
      * Wraps each array element in a DefaultValue instance for code generation.
      *
-     * Replaces the old RecursiveArrayIterator approach, which under PHP 8.5
-     * mutated values via offsetSet during iteration and called
-     * new ArrayIterator($object) when descending (deprecated in 8.5).
+     * The array is walked with plain recursion: iterating it with a
+     * RecursiveArrayIterator would change values during the iteration and
+     * wrap objects in an ArrayIterator, which PHP 8.5 deprecates.
      *
      * @param  array $array
      * @param  int   $depth

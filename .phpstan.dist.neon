@@ -4,18 +4,48 @@ includes:
 parameters:
     phpVersion:
         min: 70400
-        max: 80599
+        max: 80699
     paths:
         - library
     excludePaths:
-        - library/Zend/Db/Statement.php
-        - library/Zend/Search/Lucene/MultiSearcher.php
         - library/Zend/Service/WindowsAzure/Log/Writer/WindowsAzure.php
-        - library/Zend/Soap/Client/Common.php
-        - library/Zend/Stdlib/SplPriorityQueue.php
-        - library/Zend/Test/
+        - library/Zend/Test/PHPUnit/
+        # Deprecated components (see README.md); they are not tested either
+        - library/Zend/Cache/Backend/WinCache.php
+        - library/Zend/Cache/Backend/ZendServer.php
+        - library/Zend/Cache/Backend/ZendServer/
+        - library/Zend/Filter/Encrypt/Mcrypt.php
+        - library/Zend/Http/UserAgent/Features/Adapter/DeviceAtlas.php
+        - library/Zend/Service/Ebay/
+        - library/Zend/Cloud/
+        - library/Zend/Gdata.php
+        - library/Zend/Gdata/
+        - library/Zend/Service/Amazon.php
+        - library/Zend/Service/Amazon/Accessories.php
+        - library/Zend/Service/Amazon/CustomerReview.php
+        - library/Zend/Service/Amazon/EditorialReview.php
+        - library/Zend/Service/Amazon/Image.php
+        - library/Zend/Service/Amazon/Item.php
+        - library/Zend/Service/Amazon/ListmaniaList.php
+        - library/Zend/Service/Amazon/Offer.php
+        - library/Zend/Service/Amazon/OfferSet.php
+        - library/Zend/Service/Amazon/Query.php
+        - library/Zend/Service/Amazon/ResultSet.php
+        - library/Zend/Service/Amazon/SimilarProduct.php
     level: 5
     tmpDir: .phpstan.cache
     checkFunctionNameCase: true
     checkInternalClassCaseSensitivity: true
     treatPhpDocTypesAsCertain: false
+    # Members of classes with __get() / __set() / __call() are resolved at runtime (Zend_Pdf_Element_*, Zend_Config,
+    # Zend_Soap_Client, ...), so an unknown member of such a class is not reported
+    reportMagicMethods: false
+    reportMagicProperties: false
+    ignoreErrors:
+        # The library has no namespaces: @internal marks members used by other components of the library
+        - identifier: method.internal
+        - identifier: staticMethod.internal
+        - identifier: method.internalClass
+        - identifier: property.internalClass
+        - identifier: new.internalClass
+        - identifier: class.extendsInternalClass

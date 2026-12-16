@@ -423,21 +423,22 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
      */
     private function _load21DelFile()
     {
-        $delFile = $this->_directory->getFileObject($this->_name . '_' . base_convert($this->_delGen, 10, 36) . '.del');
+        $delFile = $this->_directory->getFileObject($this->_name . '_' . base_convert((string) $this->_delGen, 10, 36) . '.del');
 
         $format = $delFile->readInt();
 
         if ($format == (int)0xFFFFFFFF) {
             if (extension_loaded('bitset')) {
+                // @phpstan-ignore function.notFound (pecl bitset, used only when the extension is loaded)
                 $deletions = bitset_empty();
             } else {
                 $deletions = [];
             }
 
-            $byteCount = $delFile->readInt();
-            $bitCount  = $delFile->readInt();
+            $delFile->readInt();
+            $delFile->readInt();
 
-            $delFileSize = $this->_directory->fileLength($this->_name . '_' . base_convert($this->_delGen, 10, 36) . '.del');
+            $delFileSize = $this->_directory->fileLength($this->_name . '_' . base_convert((string) $this->_delGen, 10, 36) . '.del');
             $byteNum = 0;
 
             do {
@@ -450,6 +451,7 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
                 if (extension_loaded('bitset')) {
                     for ($bit = 0; $bit < 8; $bit++) {
                         if ($nonZeroByte & (1<<$bit)) {
+                            // @phpstan-ignore function.notFound (pecl bitset, used only when the extension is loaded)
                             bitset_incl($deletions, $byteNum*8 + $bit);
                         }
                     }
@@ -707,6 +709,7 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
         }
 
         if (extension_loaded('bitset')) {
+            // @phpstan-ignore function.notFound (pecl bitset, used only when the extension is loaded)
             return count(bitset_to_array($this->_deleted));
         } else {
             return count($this->_deleted);
@@ -895,7 +898,7 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
         $indexInterval = $tisFile->readInt();
         $skipInterval  = $tisFile->readInt();
         if ($tiVersion == (int)0xFFFFFFFD /* 2.1+ format */) {
-            $maxSkipLevels = $tisFile->readInt();
+            $tisFile->readInt();
         }
 
         $tisFile->seek($prevTermInfo[4] /* indexPointer */ - (($tiVersion == (int)0xFFFFFFFD)? 24 : 20) /* header size*/, SEEK_CUR);
@@ -926,6 +929,7 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
         }
 
         if ($termFieldNum == $searchField && $termValue == $term->text) {
+            // @phpstan-ignore variable.undefined, variable.undefined (the loop above ran, otherwise the last term differs from the searched one)
             $termInfo = new Zend_Search_Lucene_Index_TermInfo($docFreq, $freqPointer, $proxPointer, $skipOffset);
         } else {
             $termInfo = null;
@@ -1087,7 +1091,6 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
 
         $frqFile = $this->openCompoundFile('.frq');
         $frqFile->seek($termInfo->freqPointer,SEEK_CUR);
-        $result = [];
         $docId = 0;
 
         $result = [];
@@ -1500,8 +1503,10 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
 
         if (extension_loaded('bitset')) {
             if ($this->_deleted === null) {
+                // @phpstan-ignore function.notFound (pecl bitset, used only when the extension is loaded)
                 $this->_deleted = bitset_empty($id);
             }
+            // @phpstan-ignore function.notFound (pecl bitset, used only when the extension is loaded)
             bitset_incl($this->_deleted, $id);
         } else {
             if ($this->_deleted === null) {
@@ -1525,6 +1530,7 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
         }
 
         if (extension_loaded('bitset')) {
+            // @phpstan-ignore function.notFound (pecl bitset, used only when the extension is loaded)
             return bitset_in($this->_deleted, $id);
         } else {
             return isset($this->_deleted[$id]);
@@ -1604,6 +1610,7 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
             $latestDelete = $this->_loadDelFile();
 
             if (extension_loaded('bitset')) {
+                // @phpstan-ignore function.notFound (pecl bitset, used only when the extension is loaded)
                 $this->_deleted = bitset_union($this->_deleted, $latestDelete);
             } else {
                 $this->_deleted += $latestDelete;
@@ -1612,9 +1619,10 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
 
         if (extension_loaded('bitset')) {
             $delBytes = $this->_deleted;
+            // @phpstan-ignore function.notFound (pecl bitset, used only when the extension is loaded)
             $bitCount = count(bitset_to_array($delBytes));
         } else {
-            $byteCount = floor($this->_docCount/8)+1;
+            $byteCount = (int) floor($this->_docCount/8) + 1;
             $delBytes = str_repeat(chr(0), $byteCount);
             for ($count = 0; $count < $byteCount; $count++) {
                 $byte = 0;
@@ -1636,7 +1644,7 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
             $this->_delGen++;
         }
 
-        $delFile = $this->_directory->createFile($this->_name . '_' . base_convert($this->_delGen, 10, 36) . '.del');
+        $delFile = $this->_directory->createFile($this->_name . '_' . base_convert((string) $this->_delGen, 10, 36) . '.del');
         $delFile->writeInt($this->_docCount);
         $delFile->writeInt($bitCount);
         $delFile->writeBytes($delBytes);
@@ -1779,8 +1787,8 @@ class Zend_Search_Lucene_Index_SegmentInfo implements Zend_Search_Lucene_Index_T
      *
      * Returns start document id for the next segment
      *
-     * @param integer $startId
-     * @param integer $mode
+     * Takes two optional arguments: integer $startId and integer $mode.
+     *
      * @throws Zend_Search_Lucene_Exception
      * @return integer
      */

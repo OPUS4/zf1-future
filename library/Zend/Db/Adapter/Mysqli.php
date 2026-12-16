@@ -53,6 +53,23 @@ class Zend_Db_Adapter_Mysqli extends Zend_Db_Adapter_Abstract
 {
 
     /**
+     * Database connection
+     *
+     * @var mysqli|null
+     */
+    protected $_connection = null;
+
+    /**
+     * Returns the underlying database connection object, creating it when needed
+     *
+     * @return mysqli
+     */
+    public function getConnection()
+    {
+        return parent::getConnection();
+    }
+
+    /**
      * Keys are UPPERCASE SQL datatypes or the constants
      * Zend_Db::INT_TYPE, Zend_Db::BIGINT_TYPE, or Zend_Db::FLOAT_TYPE.
      *
@@ -218,7 +235,7 @@ class Zend_Db_Adapter_Mysqli extends Zend_Db_Adapter_Abstract
         ];
         $i = 1;
         $p = 1;
-        foreach ($result as $key => $row) {
+        foreach ($result as $row) {
             $row = array_merge($row_defaults, $row);
             if (preg_match('/unsigned/', $row['Type'])) {
                 $row['Unsigned'] = true;
@@ -448,9 +465,6 @@ class Zend_Db_Adapter_Mysqli extends Zend_Db_Adapter_Abstract
             Zend_Loader::loadClass($stmtClass);
         }
         $stmt = new $stmtClass($this, $sql);
-        if ($stmt === false) {
-            return false;
-        }
         $stmt->setFetchMode($this->_fetchMode);
         $this->_stmt = $stmt;
         return $stmt;

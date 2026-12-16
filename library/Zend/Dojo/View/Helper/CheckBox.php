@@ -55,7 +55,7 @@ class Zend_Dojo_View_Helper_CheckBox extends Zend_Dojo_View_Helper_Dijit
     /**
      * dijit.form.CheckBox
      *
-     * @param  int $id
+     * @param  string $id
      * @param  string $value
      * @param  array $params  Parameters to use for dijit creation
      * @param  array $attribs HTML attributes
@@ -69,8 +69,6 @@ class Zend_Dojo_View_Helper_CheckBox extends Zend_Dojo_View_Helper_Dijit
         $checked = false;
         if (isset($attribs['checked']) && $attribs['checked']) {
             $checked = true;
-        } elseif (isset($attribs['checked'])) {
-            $checked = false;
         }
         $checkboxInfo = Zend_View_Helper_FormCheckbox::determineCheckboxInfo($value, $checked, $checkedOptions);
         $attribs['checked'] = $checkboxInfo['checked'];

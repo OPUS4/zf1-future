@@ -201,9 +201,7 @@ class Zend_Loader
 
         foreach (self::explodeIncludePath() as $path) {
             if ($path == '.') {
-                if (is_readable($filename)) {
-                    return true;
-                }
+                // the current directory is checked above
                 continue;
             }
             $file = $path . '/' . $filename;
@@ -355,7 +353,6 @@ class Zend_Loader
     {
         $fileName = ltrim($file, '\\');
         $file      = '';
-        $namespace = '';
         if ($lastNsPos = strripos($fileName, '\\')) {
             $namespace = substr($fileName, 0, $lastNsPos);
             $fileName = substr($fileName, $lastNsPos + 1);

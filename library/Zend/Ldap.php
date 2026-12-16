@@ -215,8 +215,6 @@ class Zend_Ldap
         $message = '';
         if ($errorCode > 0) {
             $message = '0x' . dechex($errorCode) . ' ';
-        } else {
-            $message = '';
         }
         if (count($errorMessages) > 0) {
             $message .= '(' . implode('; ', $errorMessages) . ')';
@@ -502,8 +500,8 @@ class Zend_Ldap
 
     /**
      * @param string $name  The name to split
-     * @param string $dname The resulting domain name (this is an out parameter)
-     * @param string $aname The resulting account name (this is an out parameter)
+     * @param string|null $dname The resulting domain name (this is an out parameter)
+     * @param string|null $aname The resulting account name (this is an out parameter)
      * @return void
      */
     protected function _splitName($name, &$dname, &$aname)
@@ -730,6 +728,7 @@ class Zend_Ldap
             return is_resource($resource);
         }
 
+        // @phpstan-ignore class.notFound (PHP 8.1+)
         return $resource instanceof \LDAP\Connection;
     }
 
@@ -1595,7 +1594,7 @@ class Zend_Ldap
      */
     public function getBaseNode()
     {
-        return $this->getNode($this->getBaseDn(), $this);
+        return $this->getNode($this->getBaseDn());
     }
 
     /**

@@ -40,6 +40,7 @@ class Zend_Xml_Security
     {
         foreach (self::getEntityComparison($xml) as $compare) {
             if (strpos($xml, $compare) !== false) {
+                require_once 'Zend/Xml/Exception.php';
                 throw new Zend_Xml_Exception(self::ENTITY_DETECT);
             }
         }
@@ -111,8 +112,10 @@ class Zend_Xml_Security
             if (!self::isPhpFpm()) {
                 foreach ($dom->childNodes as $child) {
                     if ($child->nodeType === XML_DOCUMENT_TYPE_NODE) {
+                        /** @var DOMDocumentType $child */
                         if ($child->entities->length > 0) {
                             require_once 'Exception.php';
+                            require_once 'Zend/Xml/Exception.php';
                             throw new Zend_Xml_Exception(self::ENTITY_DETECT);
                         }
                     }
@@ -151,6 +154,7 @@ class Zend_Xml_Security
     {
         if (!file_exists($file)) {
             require_once 'Exception.php';
+            require_once 'Zend/Xml/Exception.php';
             throw new Zend_Xml_Exception(
                 "The file $file specified doesn't exist"
             );
@@ -196,7 +200,6 @@ class Zend_Xml_Security
      */
     protected static function getEntityComparison($xml)
     {
-        $encodingMap = self::getAsciiEncodingMap();
         return array_map(
             [__CLASS__, 'generateEntityComparison'],
             self::detectXmlEncoding($xml, self::detectStringEncoding($xml))

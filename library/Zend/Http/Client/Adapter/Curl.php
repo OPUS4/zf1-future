@@ -34,6 +34,7 @@ require_once 'Zend/Http/Client/Adapter/Interface.php';
  * @see Zend_Http_Client_Adapter_Stream
  */
 require_once 'Zend/Http/Client/Adapter/Stream.php';
+require_once 'Zend/Http/Client.php';
 
 /**
  * An adapter class for Zend_Http_Client based on the curl extension.
@@ -517,7 +518,7 @@ class Zend_Http_Client_Adapter_Curl implements Zend_Http_Client_Adapter_Interfac
     /**
      * Set output stream for the response
      *
-     * @param resource $stream
+     * @param resource|null $stream
      * @return Zend_Http_Client_Adapter_Curl
      */
     public function setOutputStream($stream)

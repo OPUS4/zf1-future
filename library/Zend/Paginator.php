@@ -168,7 +168,7 @@ class Zend_Paginator implements Countable, IteratorAggregate
     /**
      * Pages
      *
-     * @var array
+     * @var stdClass|null
      */
     protected $_pages = null;
 
@@ -763,7 +763,6 @@ class Zend_Paginator implements Countable, IteratorAggregate
      */
     public function getItemCount($items)
     {
-        $itemCount = 0;
 
         if (is_array($items) || $items instanceof Countable) {
             $itemCount = count($items);
@@ -853,7 +852,7 @@ class Zend_Paginator implements Countable, IteratorAggregate
      * Returns the page collection.
      *
      * @param  string $scrollingStyle Scrolling style
-     * @return array
+     * @return stdClass
      */
     public function getPages($scrollingStyle = null)
     {

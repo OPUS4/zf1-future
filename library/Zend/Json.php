@@ -78,7 +78,7 @@ class Zend_Json
         }
         $encodedValue = (string) $encodedValue;
         if (function_exists('json_decode') && self::$useBuiltinEncoderDecoder !== true) {
-            $decode = json_decode($encodedValue, $objectDecodeType);
+            $decode = json_decode($encodedValue, (bool) $objectDecodeType);
 
             // php < 5.3
             if (!function_exists('json_last_error')) {
@@ -191,7 +191,7 @@ class Zend_Json
      *
      * @param array|object|Zend_Json_Expr $value a string - object property to be encoded
      * @param array $javascriptExpressions
-     * @param null $currentKey
+     * @param int|string|null $currentKey
      *
      * @return array|object|string|Zend_Json_Expr
      * @internal param mixed $valueToCheck
@@ -366,8 +366,6 @@ class Zend_Json
             throw new Zend_Json_Exception('Function fromXml was called with an invalid XML formatted string.');
         } // End of if ($simpleXmlElementObject == null)
 
-        $resultArray = null;
-
         // Call the recursive function to convert the XML into a PHP array.
         $resultArray = self::_processXml($simpleXmlElementObject, $ignoreXmlAttributes);
 
@@ -411,7 +409,6 @@ class Zend_Json
             default:
             case 'txt':
                 $lineBreak = "\n";
-                $ind = "\t";
                 break;
         }
 

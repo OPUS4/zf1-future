@@ -172,7 +172,6 @@ class Zend_OpenId
                 $host = $reg[3];
                 $port = $reg[4];
                 $path = $reg[5];
-                $query = $reg[6];
                 if ($url[0] == '/') {
                     return $scheme
                         . '://'
@@ -558,8 +557,8 @@ class Zend_OpenId
             $bn = 0;
             $len = Zend_OpenId::strlen($bin);
             for ($i = 0; $i < $len; $i++) {
-                $bn = bcmul($bn, 256);
-                $bn = bcadd($bn, ord($bin[$i]));
+                $bn = bcmul($bn, '256');
+                $bn = bcadd($bn, (string) ord($bin[$i]));
             }
             return $bn;
         }
@@ -591,7 +590,7 @@ class Zend_OpenId
         }
 
         if (extension_loaded('bcmath')) {
-            $cmp = bccomp($bn, 0);
+            $cmp = bccomp($bn, '0');
 
             if ($cmp === 0) {
                 return "\0";
@@ -605,9 +604,9 @@ class Zend_OpenId
             }
 
             $bin = "";
-            while (bccomp($bn, 0) > 0) {
-                $bin = chr(bcmod($bn, 256)) . $bin;
-                $bn = bcdiv($bn, 256);
+            while (bccomp($bn, '0') > 0) {
+                $bin = chr((int) bcmod($bn, '256')) . $bin;
+                $bn = bcdiv($bn, '256');
             }
             if (ord($bin[0]) > 127) {
                 $bin = "\0" . $bin;
@@ -656,12 +655,14 @@ class Zend_OpenId
             } else if (extension_loaded('bcmath')) {
                 $bn_pub_key  = bcpowmod($bn_g, $bn_priv_key, $bn_p);
             }
+            // @phpstan-ignore variable.undefined (binToBigNum() above throws without gmp and bcmath)
             $pub_key     = self::bigNumToBin($bn_pub_key);
 
             return [
                 'p'        => $bn_p,
                 'g'        => $bn_g,
                 'priv_key' => $bn_priv_key,
+                // @phpstan-ignore variable.undefined (binToBigNum() above throws without gmp and bcmath)
                 'pub_key'  => $bn_pub_key,
                 'details'  => [
                     'p'        => $p,

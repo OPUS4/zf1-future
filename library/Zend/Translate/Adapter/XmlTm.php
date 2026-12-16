@@ -53,7 +53,7 @@ class Zend_Translate_Adapter_XmlTm extends Zend_Translate_Adapter {
      * @param  string  $locale    Locale/Language to add data for, identical with locale identifier,
      *                            see Zend_Locale for more information
      * @param  string  $filename  XMLTM file to add, full path must be given for access
-     * @param  array   $option    OPTIONAL Options to use
+     * @param  array   $options   OPTIONAL Options to use
      * @throws Zend_Translate_Exception
      * @return array
      */
@@ -97,6 +97,7 @@ class Zend_Translate_Adapter_XmlTm extends Zend_Translate_Adapter {
         return $this->_data;
     }
 
+    // @phpstan-ignore method.unusedParameter (signature of the XML parser callback)
     private function _startElement($file, $name, $attrib)
     {
         switch(strtolower($name)) {
@@ -109,6 +110,7 @@ class Zend_Translate_Adapter_XmlTm extends Zend_Translate_Adapter {
         }
     }
 
+    // @phpstan-ignore method.unusedParameter (signature of the XML parser callback)
     private function _endElement($file, $name)
     {
         switch (strtolower($name)) {
@@ -126,6 +128,7 @@ class Zend_Translate_Adapter_XmlTm extends Zend_Translate_Adapter {
         }
     }
 
+    // @phpstan-ignore method.unusedParameter (signature of the XML parser callback)
     private function _contentElement($file, $data)
     {
         if (($this->_tag !== null)) {

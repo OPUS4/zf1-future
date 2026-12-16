@@ -133,7 +133,7 @@ class Zend_Crypt_Rsa
         } else {
             $opensslKeyResource = $this->_privateKey->getOpensslKeyResource();
         }
-        $result = openssl_sign(
+        openssl_sign(
             $data, $signature,
             $opensslKeyResource,
             $this->getHashAlgorithm()
@@ -265,7 +265,7 @@ class Zend_Crypt_Rsa
     public function setCertificateString($value)
     {
         $this->_certificateString = $value;
-        $this->_publicKey = new Zend_Crypt_Rsa_Key_Public($this->_certificateString, $this->_passPhrase);
+        $this->_publicKey = new Zend_Crypt_Rsa_Key_Public($this->_certificateString);
     }
 
     public function setCertificatePath($value)

@@ -33,6 +33,7 @@ if (!defined('PHPUnit_MAIN_METHOD')) {
  * Zend_Search_Lucene
  */
 require_once 'Zend/Search/Lucene.php';
+require_once 'Zend/Search/Lucene/Proxy.php';
 
 /**
  * @category   Zend
@@ -92,6 +93,16 @@ class Zend_Search_Lucene_LuceneTest extends TestCase
         $index = Zend_Search_Lucene::open(dirname(__FILE__) . '/_indexSample/_nonCompoundIndexFiles');
 
         $this->assertTrue($index instanceof Zend_Search_Lucene_Interface);
+    }
+
+    public function testProxyReturnsSegmentFileName()
+    {
+        $this->assertSame('segments', Zend_Search_Lucene_Proxy::getSegmentFileName(0));
+        $this->assertSame(
+            Zend_Search_Lucene::getSegmentFileName(46),
+            Zend_Search_Lucene_Proxy::getSegmentFileName(46)
+        );
+        $this->assertSame('segments_1a', Zend_Search_Lucene_Proxy::getSegmentFileName(46));
     }
 
     public function testDefaultSearchField()
@@ -209,6 +220,16 @@ class Zend_Search_Lucene_LuceneTest extends TestCase
 
         $this->assertTrue(array_values($index->termDocs(new Zend_Search_Lucene_Index_Term('packages', 'contents'))) ==
                           [0, 2, 6, 7, 8]);
+    }
+
+    public function testTermDocsFilterOfEmptyIndex()
+    {
+        $index = Zend_Search_Lucene::create(dirname(__FILE__) . '/_index/_files');
+
+        $this->assertSame([], $index->termDocsFilter(new Zend_Search_Lucene_Index_Term('packages', 'contents')));
+
+        unset($index);
+        $this->_clearDirectory(dirname(__FILE__) . '/_index/_files');
     }
 
     public function testTermPositions()

@@ -63,7 +63,7 @@ class Zend_Service_LiveDocx_MailMerge extends Zend_Service_LiveDocx
      * Constructor (LiveDocx.MailMerge SOAP Service)
      *
      * @return void
-     * @return throws Zend_Service_LiveDocx_Exception
+     * @throws Zend_Service_LiveDocx_Exception
      * @since  LiveDocx 1.0
      */
     public function __construct($options = null)
@@ -152,8 +152,6 @@ class Zend_Service_LiveDocx_MailMerge extends Zend_Service_LiveDocx
         foreach ($values as $value) {
             if (is_array($value)) {
                 $method = 'multiAssocArrayToArrayOfArrayOfString';
-            } else {
-                $method = 'assocArrayToArrayOfArrayOfString';
             }
             break;
         }

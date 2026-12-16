@@ -481,7 +481,7 @@ class Zend_Feed_Pubsubhubbub_Subscriber
             $this->removeParameter($name);
             return $this;
         }
-        if (empty($value) || (!is_string($value) && $value !== null)) {
+        if (empty($value) || !is_string($value)) {
             require_once 'Zend/Feed/Pubsubhubbub/Exception.php';
             throw new Zend_Feed_Pubsubhubbub_Exception('Invalid parameter "value"'
                 . ' of "' . $value . '" must be a non-empty string');
@@ -795,7 +795,7 @@ class Zend_Feed_Pubsubhubbub_Subscriber
         if (!empty($this->_testStaticToken)) {
             return $this->_testStaticToken;
         }
-        return uniqid(rand(), true) . time();
+        return uniqid((string) rand(), true) . time();
     }
 
     /**

@@ -407,25 +407,15 @@ abstract class Zend_File_Transfer_Adapter_Abstract
                         $validator = $name;
                         $options   = $validatorInfo;
                         $this->addValidator($validator, $breakChainOnFailure, $options, $files);
-                    } else {
-                        $file = $files;
-                        switch (true) {
-                            case (0 == $argc):
-                                break;
-                            case (1 <= $argc):
-                                $validator  = array_shift($validatorInfo);
-                            case (2 <= $argc):
-                                $breakChainOnFailure = array_shift($validatorInfo);
-                            case (3 <= $argc):
-                                $options = array_shift($validatorInfo);
-                            case (4 <= $argc):
-                                if (!empty($validatorInfo)) {
-                                    $file = array_shift($validatorInfo);
-                                }
-                            default:
-                                $this->addValidator($validator, $breakChainOnFailure, $options, $file);
-                                break;
+                    } elseif (0 < $argc) {
+                        $file                = $files;
+                        $validator           = array_shift($validatorInfo);
+                        $breakChainOnFailure = array_shift($validatorInfo);
+                        $options             = array_shift($validatorInfo);
+                        if (!empty($validatorInfo)) {
+                            $file = array_shift($validatorInfo);
                         }
+                        $this->addValidator($validator, $breakChainOnFailure, $options, $file);
                     }
                 }
             } else {
@@ -597,6 +587,7 @@ abstract class Zend_File_Transfer_Adapter_Abstract
      */
     public function getOptions($files = null) {
         $file = $this->_getFiles($files, false, true);
+        $options = [];
 
         foreach ($file as $key => $content) {
             if (isset($this->_files[$key]['options'])) {
@@ -645,7 +636,7 @@ abstract class Zend_File_Transfer_Adapter_Abstract
             }
         }
 
-        if (isset($count)) {
+        if (isset($count, $validator)) {
             if (!$validator->isValid($count['tmp_name'], $count)) {
                 $this->_messages += $validator->getMessages();
             }
@@ -742,7 +733,7 @@ abstract class Zend_File_Transfer_Adapter_Abstract
     /**
      * Adds a new filter for this class
      *
-     * @param  string|array $filter Type of filter to add
+     * @param  string|array|Zend_Filter_Interface $filter Type of filter to add
      * @param  string|array $options   Options to set for the filter
      * @param  string|array $files     Files to limit this filter to
      * @return Zend_File_Transfer_Adapter_Abstract
@@ -1406,7 +1397,7 @@ abstract class Zend_File_Transfer_Adapter_Abstract
 
             if (empty($this->_tmpDir)) {
                 // Attemp to detect by creating a temporary file
-                $tempFile = tempnam(md5(uniqid(rand(), TRUE)), '');
+                $tempFile = tempnam(md5(uniqid((string) rand(), true)), '');
                 if ($tempFile) {
                     $this->_tmpDir = realpath(dirname($tempFile));
                     unlink($tempFile);
@@ -1536,7 +1527,7 @@ abstract class Zend_File_Transfer_Adapter_Abstract
         }
 
         foreach (array_keys($this->_validators) as $test) {
-            if (preg_match('/' . preg_quote($name) . '$/i', $test)) {
+            if (preg_match('/' . preg_quote($name, '/') . '$/i', $test)) {
                 return $test;
             }
         }
@@ -1557,7 +1548,7 @@ abstract class Zend_File_Transfer_Adapter_Abstract
         }
 
         foreach (array_keys($this->_filters) as $test) {
-            if (preg_match('/' . preg_quote($name) . '$/i', $test)) {
+            if (preg_match('/' . preg_quote($name, '/') . '$/i', $test)) {
                 return $test;
             }
         }

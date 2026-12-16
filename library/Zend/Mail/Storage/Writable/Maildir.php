@@ -107,7 +107,7 @@ class Zend_Mail_Storage_Writable_Maildir extends    Zend_Mail_Storage_Folder_Mai
      * Additional parameters are (see parent for more):
      *   - create if true a new maildir is create if none exists
      *
-     * @param array $params mail reader specific parameters
+     * @param array|object $params mail reader specific parameters
      * @throws Zend_Mail_Storage_Exception
      */
     public function __construct($params) {
@@ -533,7 +533,7 @@ class Zend_Mail_Storage_Writable_Maildir extends    Zend_Mail_Storage_Folder_Mai
     /**
      * append a new message to mail storage
      *
-     * @param   string|stream                              $message message as string or stream resource
+     * @param   string|resource                            $message message as string or stream resource
      * @param   null|string|Zend_Mail_Storage_Folder       $folder  folder for new message, else current folder is taken
      * @param   null|array                                 $flags   set flags for new message, else a default set is used
      * @param   bool                                       $recent  handle this mail as if recent flag has been set,
@@ -909,7 +909,7 @@ class Zend_Mail_Storage_Writable_Maildir extends    Zend_Mail_Storage_Folder_Mai
                 }
 
 
-                while (($entry = readdir()) !== false) {
+                while (($entry = readdir($dh)) !== false) {
                     if ($entry[0] == '.' || !is_file($dirname . $entry)) {
                         continue;
                     }
@@ -931,6 +931,7 @@ class Zend_Mail_Storage_Writable_Maildir extends    Zend_Mail_Storage_Folder_Mai
                     $total_size += $size;
                     ++$messages;
                 }
+                closedir($dh);
             }
         }
 
@@ -999,9 +1000,13 @@ class Zend_Mail_Storage_Writable_Maildir extends    Zend_Mail_Storage_Folder_Mai
             }
             unset($maildirsize[0]);
             foreach ($maildirsize as $line) {
-                list($size, $count) = explode(' ', trim($line));
-                $total_size += $size;
-                $messages   += $count;
+                $entry = explode(' ', trim($line));
+                if (count($entry) < 2) {
+                    // the file ends with a line break
+                    continue;
+                }
+                $total_size += (int) $entry[0];
+                $messages   += (int) $entry[1];
             }
         }
 

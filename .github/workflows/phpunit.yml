@@ -51,6 +51,9 @@ jobs:
 
       TESTS_ZEND_AUTH_ADAPTER_DBTABLE_PDO_SQLITE_ENABLED: true
 
+      # The maildir fixture is unpacked in the "Unpack the maildir fixture" step
+      TESTS_ZEND_MAIL_MAILDIR_ENABLED: true
+
       # Zend_Queue_Adapter_Activemq over STOMP on the ActiveMQ service
       TESTS_ZEND_QUEUE_ACTIVEMQ_ENABLED: true
       TESTS_ZEND_QUEUE_ACTIVEMQ_SCHEME: tcp
@@ -192,6 +195,11 @@ jobs:
         run: |
           bin/parallel-lint --exclude vendor --exclude tests/Zend/Loader/_files/ParseError.php . --checkstyle | cs2pr
 
+      # Message file names contain a colon, so the fixture is kept as an archive
+      - name: Unpack the maildir fixture
+        run: tar -xf maildir.tar
+        working-directory: tests/Zend/Mail/_files/test.maildir
+
       - name: Serve the Zend_Http_Client and Zend_Feed test files
         run: |
           php -S 127.0.0.1:8085 -t tests/Zend/Http/Client/_files > /tmp/php-server-http.log 2>&1 &
@@ -235,6 +243,18 @@ jobs:
         env:
           # https://github.com/shivammathur/setup-php/issues/407#issuecomment-773675741
           fail-fast: true
+
+      - name: Build the rar extension
+        run: |
+          git clone --quiet --depth 1 --branch v4.3.1 https://github.com/cataphract/php-rar /tmp/php-rar
+          cd /tmp/php-rar
+          phpize > /dev/null
+          ./configure --quiet
+          make --quiet -j"$(nproc)" > /dev/null
+          sudo make --quiet install
+          echo "extension=rar.so" | sudo tee "$(php -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')/99-rar.ini"
+          php -r 'exit(extension_loaded("rar") ? 0 : 1);'
+        continue-on-error: ${{ matrix.experimental }}
 
       - name: Create the Zend_Queue tables
         run: |

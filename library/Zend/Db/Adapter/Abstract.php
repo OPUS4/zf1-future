@@ -30,6 +30,7 @@ require_once 'Zend/Db.php';
  * @see Zend_Db_Select
  */
 require_once 'Zend/Db/Select.php';
+require_once 'Zend/Db/Profiler.php';
 
 /**
  * Class for connecting to SQL databases and performing common operations.
@@ -222,6 +223,7 @@ abstract class Zend_Db_Adapter_Abstract
 
 
         // obtain the case setting, if there is one
+        // @phpstan-ignore function.alreadyNarrowedType (the key always exists after the defaults are merged; kept as a guard)
         if (array_key_exists(Zend_Db::CASE_FOLDING, $options)) {
             $case = (int) $options[Zend_Db::CASE_FOLDING];
             switch ($case) {
@@ -238,6 +240,7 @@ abstract class Zend_Db_Adapter_Abstract
             }
         }
 
+        // @phpstan-ignore function.alreadyNarrowedType (the key always exists after the defaults are merged; kept as a guard)
         if (array_key_exists(Zend_Db::FETCH_MODE, $options)) {
             if (is_string($options[Zend_Db::FETCH_MODE])) {
                 $constant = 'Zend_Db::FETCH_' . strtoupper($options[Zend_Db::FETCH_MODE]);
@@ -249,6 +252,7 @@ abstract class Zend_Db_Adapter_Abstract
         }
 
         // obtain quoting property if there is one
+        // @phpstan-ignore function.alreadyNarrowedType (the key always exists after the defaults are merged; kept as a guard)
         if (array_key_exists(Zend_Db::AUTO_QUOTE_IDENTIFIERS, $options)) {
             $this->_autoQuoteIdentifiers = (bool) $options[Zend_Db::AUTO_QUOTE_IDENTIFIERS];
         }

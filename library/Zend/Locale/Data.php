@@ -438,7 +438,7 @@ class Zend_Locale_Data
      *
      * @param  string      $locale
      * @param  string      $path
-     * @param  bool|string $value
+     * @param  array|bool|string $value
      * @return array
      * @throws Zend_Locale_Exception
      */
@@ -732,9 +732,6 @@ class Zend_Locale_Data
                 break;
 
             case 'field':
-                if (empty($value)) {
-                    $value = "gregorian";
-                }
                 $temp2 = self::_getFile($locale, '/ldml/dates/fields/field', 'type');
                 // $temp2 = self::_getFile($locale, '/ldml/dates/calendars/calendar[@type=\'' . $value . '\']/fields/field', 'type');
                 foreach ($temp2 as $key => $keyvalue) {
@@ -937,7 +934,6 @@ class Zend_Locale_Data
 
             case 'timezonetocity':
                 $_temp  = self::_getFile($locale, '/ldml/dates/timeZoneNames/zone', 'type');
-                $temp = [];
                 foreach($_temp as $key => $found) {
                     $temp += self::_getFile($locale, '/ldml/dates/timeZoneNames/zone[@type=\'' . $key . '\']/exemplarCity', '', $key);
                     if (!empty($temp[$key])) {
@@ -1643,12 +1639,17 @@ class Zend_Locale_Data
     /**
      * Clears all set cache data
      *
+     * @param string|null $tag Tag to clear when the default tag name is not used;
+     *                         a cache backend without tags is always cleared completely
      * @return void
      */
-    public static function clearCache()
+    public static function clearCache($tag = null)
     {
         if (self::$_cacheTags) {
-            self::$_cache->clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, ['Zend_Locale']);
+            if ($tag === null) {
+                $tag = 'Zend_Locale';
+            }
+            self::$_cache->clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, [$tag]);
         } else {
             self::$_cache->clean(Zend_Cache::CLEANING_MODE_ALL);
         }

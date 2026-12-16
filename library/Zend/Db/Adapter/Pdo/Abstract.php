@@ -45,6 +45,23 @@ require_once 'Zend/Db/Statement/Pdo.php';
 abstract class Zend_Db_Adapter_Pdo_Abstract extends Zend_Db_Adapter_Abstract
 {
     /**
+     * Database connection
+     *
+     * @var PDO|null
+     */
+    protected $_connection = null;
+
+    /**
+     * Returns the underlying database connection object, creating it when needed
+     *
+     * @return PDO
+     */
+    public function getConnection()
+    {
+        return parent::getConnection();
+    }
+
+    /**
      * Transaction in BC mode for php >= 8 flag
      * 
      * Bring back behavior of PDO::rollback()/PDO::commit() 
@@ -132,6 +149,7 @@ abstract class Zend_Db_Adapter_Pdo_Abstract extends Zend_Db_Adapter_Abstract
         }
 
         // create PDO connection
+        require_once 'Zend/Db/Profiler.php';
         $q = $this->_profiler->queryStart('connect', Zend_Db_Profiler::CONNECT);
 
         // add the persistence flag if we find it in our config array

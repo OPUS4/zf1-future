@@ -205,7 +205,7 @@ class Zend_Search_Lucene_Search_QueryParserContext
     /**
      * Set boost factor to the entry
      *
-     * @param float $boostFactor
+     * @param float|numeric-string $boostFactor
      */
     public function boost($boostFactor)
     {
@@ -316,7 +316,8 @@ class Zend_Search_Lucene_Search_QueryParserContext
                             break;
 
                         default:
-                            throw new Zend_Search_Lucene('Boolean expression error. Unknown operator type.');
+                            require_once 'Zend/Search/Lucene/Exception.php';
+                            throw new Zend_Search_Lucene_Exception('Boolean expression error. Unknown operator type.');
                     }
                 }
             }

@@ -161,7 +161,7 @@ class Zend_Mobile_Push_Apns extends Zend_Mobile_Push_Abstract
         $this->_socket = stream_socket_client($uri,
             $errno,
             $errstr,
-            ini_get('default_socket_timeout'),
+            (float) ini_get('default_socket_timeout'),
             STREAM_CLIENT_CONNECT,
             stream_context_create([
                 'ssl' => $ssl,
@@ -177,7 +177,7 @@ class Zend_Mobile_Push_Apns extends Zend_Mobile_Push_Abstract
             ));
         }
 
-        stream_set_blocking($this->_socket, 0);
+        stream_set_blocking($this->_socket, false);
         stream_set_write_buffer($this->_socket, 0);
         return true;
     }
@@ -284,6 +284,7 @@ class Zend_Mobile_Push_Apns extends Zend_Mobile_Push_Abstract
         if (!$message->validate()) {
             throw new Zend_Mobile_Push_Exception('The message is not valid.');
         }
+        /** @var Zend_Mobile_Push_Message_Apns $message the service takes its own message class only */
 
         if (!$this->_isConnected || !in_array($this->_currentEnv, [
             self::SERVER_SANDBOX_URI,

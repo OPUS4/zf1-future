@@ -249,7 +249,6 @@ class Zend_Http_Response
      */
     public function getBody()
     {
-        $body = '';
 
         // Decode the body if it was transfer-encoded
         switch (strtolower((string) $this->getHeader('transfer-encoding'))) {
@@ -349,7 +348,7 @@ class Zend_Http_Response
     public function getHeader($header)
     {
         $header = ucwords(strtolower($header));
-        if (! is_string($header) || ! isset($this->headers[$header])) return null;
+        if (! isset($this->headers[$header])) return null;
 
         return $this->headers[$header];
     }

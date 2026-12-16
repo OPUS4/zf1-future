@@ -59,7 +59,7 @@ class Zend_Session extends Zend_Session_Abstract
     /**
      * $_throwStartupException
      *
-     * @var bool|bitset This could also be a combiniation of error codes to catch
+     * @var bool|int This could also be a combiniation of error codes to catch
      */
     protected static $_throwStartupExceptions = true;
 
@@ -279,6 +279,7 @@ class Zend_Session extends Zend_Session_Abstract
             return;
         }
 
+        require_once 'Zend/Session/SaveHandler/SessionHandlerInterfaceAdapter.php';
         $adapter = new Zend_Session_SaveHandler_SessionHandlerInterfaceAdapter($saveHandler);
         $result = session_set_save_handler($adapter, false);
         register_shutdown_function('session_write_close');
@@ -805,7 +806,7 @@ class Zend_Session extends Zend_Session_Abstract
 
             setcookie(
                 session_name(),
-                false,
+                '',
                 315554400, // strtotime('1980-01-01'),
                 $cookie_params['path'],
                 $cookie_params['domain'],

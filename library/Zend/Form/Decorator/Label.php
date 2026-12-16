@@ -332,14 +332,12 @@ class Zend_Form_Decorator_Label extends Zend_Form_Decorator_Abstract
         $optSuffix = $this->getOptSuffix();
         $reqPrefix = $this->getReqPrefix();
         $reqSuffix = $this->getReqSuffix();
-        $separator = $this->getSeparator();
+        $this->getSeparator();
 
-        if (!empty($label)) {
-            if ($element->isRequired()) {
-                $label = $reqPrefix . $label . $reqSuffix;
-            } else {
-                $label = $optPrefix . $label . $optSuffix;
-            }
+        if ($element->isRequired()) {
+            $label = $reqPrefix . $label . $reqSuffix;
+        } else {
+            $label = $optPrefix . $label . $optSuffix;
         }
 
         return $label;

@@ -202,21 +202,6 @@
                 <entry>
                     <emphasis>
                         <ulink
-                            url="&php.manual.link;/ref.datetime.php">date</ulink>
-                    </emphasis>
-                </entry>
-                <entry>&requirements.soft;</entry>
-                <entry>
-                    <ulink
-                        url="&zf.manual.link;/zend.amf.html">
-                        <classname>Zend_Amf</classname>
-                    </ulink>
-                </entry>
-            </row>
-            <row>
-                <entry>
-                    <emphasis>
-                        <ulink
                             url="&php.manual.link;/ref.dba.php">dba</ulink>
                     </emphasis>
                 </entry>
@@ -234,21 +219,13 @@
                 <entry>---</entry>
             </row>
             <row>
-                <entry morerows="13" valign="middle">
+                <entry morerows="9" valign="middle">
                     <emphasis>
                         <ulink
                             url="&php.manual.link;/ref.dom.php">dom</ulink>
                     </emphasis>
                 </entry>
-                <entry morerows="13" valign="middle">&requirements.hard;</entry>
-                <entry>
-                    <ulink
-                        url="&zf.manual.link;/zend.amf.html">
-                        <classname>Zend_Amf</classname>
-                    </ulink>
-                </entry>
-            </row>
-            <row>
+                <entry morerows="9" valign="middle">&requirements.hard;</entry>
                 <entry>
                     <ulink
                         url="&zf.manual.link;/zend.dom.html">
@@ -315,24 +292,8 @@
             <row>
                 <entry>
                     <ulink
-                        url="&zf.manual.link;/zend.service.delicious.html">
-                        <classname>Zend_Service_Delicious</classname>
-                    </ulink>
-                </entry>
-            </row>
-            <row>
-                <entry>
-                    <ulink
                         url="&zf.manual.link;/zend.service.flickr.html">
                         <classname>Zend_Service_Flickr</classname>
-                    </ulink>
-                </entry>
-            </row>
-            <row>
-                <entry>
-                    <ulink
-                        url="&zf.manual.link;/zend.service.yahoo.html">
-                        <classname>Zend_Service_Yahoo</classname>
                     </ulink>
                 </entry>
             </row>
@@ -468,13 +429,13 @@
                 </entry>
             </row>
             <row>
-                <entry morerows="7" valign="middle">
+                <entry morerows="8" valign="middle">
                     <emphasis>
                         <ulink
                             url="&php.manual.link;/ref.iconv.php">iconv</ulink>
                     </emphasis>
                 </entry>
-                <entry morerows="7" valign="middle">&requirements.hard;</entry>
+                <entry morerows="8" valign="middle">&requirements.hard;</entry>
                 <entry>
                     <ulink
                         url="&zf.manual.link;/zend.currency.html">
@@ -517,8 +478,16 @@
             <row>
                 <entry>
                     <ulink
-                        url="&zf.manual.link;/zend.service.audioscrobbler.html">
-                        <classname>Zend_Service_Audioscrobbler</classname>
+                        url="&zf.manual.link;/zend.service.lastfm.html">
+                        <classname>Zend_Service_LastFm</classname>
+                    </ulink>
+                </entry>
+            </row>
+            <row>
+                <entry>
+                    <ulink
+                        url="&zf.manual.link;/zend.service.pinboard.html">
+                        <classname>Zend_Service_Pinboard</classname>
                     </ulink>
                 </entry>
             </row>
@@ -647,21 +616,6 @@
                     <ulink
                         url="&zf.manual.link;/zend.feed.html">
                         <classname>Zend_Feed</classname>
-                    </ulink>
-                </entry>
-            </row>
-            <row>
-                <entry>
-                    <emphasis>
-                        <ulink
-                            url="&php.manual.link;/ref.mcrypt.php">mcrypt</ulink>
-                    </emphasis>
-                </entry>
-                <entry>&requirements.hard;</entry>
-                <entry>
-                    <ulink
-                        url="&zf.manual.link;/zend.service.recaptcha.html#zend.service.recaptcha.mailhide">
-                        <classname>Zend_Service_ReCaptcha_MailHide</classname>
                     </ulink>
                 </entry>
             </row>
@@ -1116,7 +1070,7 @@
                 <entry>---</entry>
             </row>
             <row>
-                <entry morerows="7" valign="middle">
+                <entry morerows="6" valign="middle">
                     <emphasis>
                         <ulink
                             url="&php.manual.link;/ref.simplexml.php">SimpleXML</ulink>
@@ -1149,16 +1103,16 @@
             <row>
                 <entry>
                     <ulink
-                        url="&zf.manual.link;/zend.serializer.adapter.html">
-                        <classname>Zend_Serializer_Adapter_Wddx</classname>
+                        url="&zf.manual.link;/zend.service.lastfm.html">
+                        <classname>Zend_Service_LastFm</classname>
                     </ulink>
                 </entry>
             </row>
             <row>
                 <entry>
                     <ulink
-                        url="&zf.manual.link;/zend.service.audioscrobbler.html">
-                        <classname>Zend_Service_Audioscrobbler</classname>
+                        url="&zf.manual.link;/zend.service.pinboard.html">
+                        <classname>Zend_Service_Pinboard</classname>
                     </ulink>
                 </entry>
             </row>
@@ -1175,15 +1129,6 @@
                     <ulink
                         url="&zf.manual.link;/zend.xmlrpc.html">
                         <classname>Zend_XmlRpc</classname>
-                    </ulink>
-                </entry>
-            </row>
-            <row>
-                <entry>&requirements.soft;</entry>
-                <entry>
-                    <ulink
-                        url="&zf.manual.link;/zend.amf.html">
-                        <classname>Zend_Amf</classname>
                     </ulink>
                 </entry>
             </row>
@@ -1296,21 +1241,6 @@
                 </entry>
                 <entry>---</entry>
                 <entry>---</entry>
-            </row>
-            <row>
-                <entry>
-                    <emphasis>
-                        <ulink
-                            url="&php.manual.link;/ref.wddx.php">wddx</ulink>
-                    </emphasis>
-                </entry>
-                <entry>&requirements.hard;</entry>
-                <entry>
-                    <ulink
-                        url="&zf.manual.link;/zend.serializer.adapter.html">
-                        <classname>Zend_Serializer_Adapter_Wddx</classname>
-                    </ulink>
-                </entry>
             </row>
             <row>
                 <entry morerows="2" valign="middle">

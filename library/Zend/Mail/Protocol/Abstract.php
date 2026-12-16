@@ -441,9 +441,6 @@ abstract class Zend_Mail_Protocol_Abstract
     protected function _expect($code, $timeout = null)
     {
         $this->_response = [];
-        $cmd  = '';
-        $more = '';
-        $msg  = '';
         $errMsg = '';
 
         if (!is_array($code)) {
@@ -456,6 +453,7 @@ abstract class Zend_Mail_Protocol_Abstract
 
             if ($errMsg !== '') {
                 $errMsg .= ' ' . $msg;
+            // @phpstan-ignore identical.alwaysFalse (preg_split() may return fewer parts, list() then assigns null)
             } elseif ($cmd === null || !in_array($cmd, $code)) {
                 $errMsg =  $msg;
             }
